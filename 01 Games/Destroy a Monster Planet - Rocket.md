@@ -37,6 +37,20 @@ Pump **range** → look through the **telescope** on your plot → aim at monste
 - `src/world/*.model.json` (LaunchPad, Pump, Hangar, SellStand, Telescope, Spawn) and `src/assets/*.model.json` (Rocket, Capsule, MonsterDummy, PlanetSurface): placeholder Part models built in JSON.
 - Remotes: `Fire` (RF: aim → target, dice, luck, damage), `Sky`, `Strike`, `Buy`, `Sell`.
 
+## Zones revamp (22 Dec 2026)
+- 8 zones x 5 planets = 40 monsters. Full decisions: claude.ai Project "Rocket", `claude/zones-revamp.md`.
+- Step 1: 8 full rings around the base (the one-side staircase was rejected).
+- Step 2 (built, solo tested): shared planets, most damage wins, 60 s escape, 10 s respawn, old private sky removed. Not tested with 2 players.
+- Open: Dark Star and Black Hole have no ring.
+- Step 3 Warhead (built, solo tested 22 Dec): endless levels, +10% flat per level, $50K x1.5 per level, own stand on the plot, E opens a panel.
+- Step 4 (agreed, not built): all placed monsters add up. Common/Rare/Epic/Legendary/Mythic/Secret +2/5/10/20/50/100%, Gold x2, Rainbow x5.
+- Step 5 (open): Raven approves the 40 monsters before any art. Styles mixed by zone, Claude invents names.
+
+## Eggs and sizes (locked 23 Dec 2026)
+- Won monsters are eggs that hatch once. 9 sizes, Tiny x0.25 to Planetary x12, multiply cash and hangar damage. Bigger eggs take up to 8 h, also while offline.
+- One shot removes at most 25% of a planet. 10 rockets, up to $100T. This replaces the rocket, telescope, pump and HP numbers above.
+- Full tables: claude.ai Project "Rocket", `claude/eggs-and-sizes.md`. Sizes, shop, HP, saving and the egg flow (planet, parachute, carry, pod, hatch reveal, announcement) are built and solo tested (23 Dec). Incubator pods are replaced by free placing on your own plot (eggs cap 30, pets capped by slots; built and solo tested 23 Dec, rules in `claude/free-placing.md`). Egg art for zones 1 and 2 is next.
+
 ## Git history
 Scaffold → phase 2 complete → Phases 1–3 (plots, saving, uncapped power, carry/place) `a17db14` → monster planet redesign `bf47b5a` → copy reference shot loop → aim view matches reference → fix aim view mouse (pointer reticle).
 
