@@ -49,7 +49,12 @@ Pump **range** → look through the **telescope** on your plot → aim at monste
 ## Eggs and sizes (locked 23 Dec 2026)
 - Won monsters are eggs that hatch once. 9 sizes, Tiny x0.25 to Planetary x12, multiply cash and hangar damage. Bigger eggs take up to 8 h, also while offline.
 - One shot removes at most 25% of a planet. 10 rockets, up to $100T. This replaces the rocket, telescope, pump and HP numbers above.
-- Full tables: claude.ai Project "Rocket", `claude/eggs-and-sizes.md`. Sizes, shop, HP, saving and the egg flow (planet, parachute, carry, pod, hatch reveal, announcement) are built and solo tested (23 Dec). Incubator pods are replaced by free placing on your own plot (eggs cap 30, pets capped by slots; built and solo tested 23 Dec, rules in `claude/free-placing.md`). Egg art for zones 1 and 2 is next.
+- Full tables: claude.ai Project "Rocket", `claude/eggs-and-sizes.md`. Sizes, shop, HP, saving and the egg flow (planet, parachute, carry, pod, hatch reveal, announcement) are built and solo tested (23 Dec). Incubator pods are replaced by free placing on your own plot (eggs cap 30, pets capped by slots; built and solo tested 23 Dec, rules in `claude/free-placing.md`). Egg art for zones 1 and 2 is in (23 Dec): one voxel egg per pet (pet colours + one feature, rarity ring at the base, see-through mutation tint), models in `ReplicatedStorage.EggModels`, sources in `art/eggs/`.
+- Next (Raven, 23 Dec): pets and eggs together, one zone per chat, zones 3 to 8. Map redesign after, if usage is left, starting with Grill Me.
+
+## Zone 3 art (23 Dec 2026, looks approved by Raven)
+- Pebblino pebble in huge sneakers; Toastoroid angry toast on a crumb jet; Boulderino Bongo belly drum and stone fists; Sir Crunchalot potato knight with fry sword and chip shield; Grandpa Meteor burning elder with mustache, cane, orbiting rocks.
+- Egg features: sneakers, butter pat, drum skin, plumed helmet, mustache. Sources: `art/pets/3 Rock Belt/`, `art/eggs/eggs3.glb`.
 
 ## Git history
 Scaffold → phase 2 complete → Phases 1–3 (plots, saving, uncapped power, carry/place) `a17db14` → monster planet redesign `bf47b5a` → copy reference shot loop → aim view matches reference → fix aim view mouse (pointer reticle).
@@ -60,9 +65,80 @@ Scaffold → phase 2 complete → Phases 1–3 (plots, saving, uncapped power, c
 - Aim HUD must ignore the top-bar inset so the crosshair equals the true camera centre.
 - Ground/capsule monsters save as backpack items; names and income rebuilt from Config on load so rebalancing applies to old saves.
 
+## Pet motion rule (Raven, 23 Dec 2026)
+- Before any model work read `06 Mistakes\2026-12-23 creature motion did not match the creature`.
+- No server hop: each pet's gait is only in `Config.PetAnim`. Every template needs the `Pet` tag. `PetAnim` has a `z` (forward) track.
+
 ## Remaining phases
 4 Social (visit, trading w/o dupes) · 5 Retention (eggs/fusion, rebirth, 60 s tutorial) · 6 Content and art (50 monsters, planets) · 7 Monetization (2× power, auto pump, telescope view; odds disclosure) · 8 Release prep · then new launch/impact animation.
 Open: HP, damage, range, prices are first guesses. Not tested: two clients, session lock across two real servers.
 
 ## LihFolk reading
 [[Case Study - Steal a Brainrot]] · [[Teardown - Sol's RNG]] · [[Rarity Ladders and Drop Pacing Math]] · [[Drop Tables Rarity and Pity Systems]] · [[Trading Systems Without Duplication]] · [[Rebirth and Prestige System End to End]] · [[Paid Random Items and Odds Disclosure in Practice]] · [[Tycoon Plots and Droppers End to End]] · [[Projectile VFX - Muzzle, Travel and Impact]]
+
+## Zone 4 looks (locked by Raven, 23 Dec 2026)
+- Puffjup tiger-stripe fluffball; Stormcub cream cloud cub with gold forehead bolt; Bandit Tanuki loot-sack thief, goggles on forehead; Thunderwhale bolt-flank whale with cloud spout; Jovi King standing giant with cloud beard, crown, bolt sceptre, brown cape, orbiting cloudlets, big cloud fists.
+- One shared cute face, own mood. Each pet its own main colour from the zone 4 palette. Size grows with rarity.
+- Walk: each its own way (hop, waddle, trot, glide, stomp). Idle: one signature move each (puff up, ear flick, tail swish, spout bob, cloudlet orbit).
+- Eggs: stripes and tuft, gold bolt, goggles, tail fluke, crown and beard.
+- Preview sheet waits for approval: `art/pets/4 Giants Reach/zone4_preview.png`. Approved 23 Dec; imported and checked solo in Play.
+
+## Zone 5 looks (locked by Raven, 23 Dec 2026)
+- Brrbert chattering ice cube; Scarfini Penguini smug scarf model; Sluggo Freezo slug with ice pop on its back; Yeti Spaghetti noodle-mop yeti; Sovereign Chill walrus ice boss (shades, robe, ice crown).
+- Meme faces; palette plus food accents (orange, pink, red); each moves its own way; outline A (also the zone 4 choice).
+- Approved 23 Dec; imported and checked in Play. Sheet: `art/pets/5 Frozen Edge/zone5_preview.png`.
+
+## Zone 6 looks (locked by Raven, 23 Dec 2026)
+- Glimmite bubble jellyfish; Prism Ray manta with crystals on its back; Warpling sitting three-eyed cat in a portal ring; Novaserpent S-curve eel with star trail; Aurorion stag with star antlers and feathered light wings.
+- Glowing visor eyes, own mood; zone 6 palette plus cyan and teal; outline A; size grows with rarity.
+- Motion: bob and pulse; wing-ripple glide; trot with spinning ring; body wave; prance with front-and-back wing flap.
+- Eggs: tentacles, shards, third eye and ears, wrapped tail, antlers and small wings.
+- Approved 23 Dec; imported and checked solo in Play. Sheet: `art/pets/6 Nebula Sea/zone6_preview.png`.
+- Gotcha: an installed pet model needs an invisible `Body` part (bounding box), or `AlienModel.build` errors.
+
+## Zone 7 looks (locked by Raven, 23 Dec 2026)
+- Murkling ink-blob imp; Gloomoth fluffy eye-spot moth; Hollowjaw skull-mask chomper hound; The Watcher giant floating eye with orbiting eyes; Umbra Matriarch crowned shadow spider queen.
+- Mid violet bodies, lime glow, bone accents (darker would vanish in game light). Creepy-cute faces.
+- Motion: imp squish-hop; moth flaps front and back; hound prowl with jaw snap; eye drifts, small eyes orbit; spider eight-leg scuttle.
+- Eggs, one feature each: horns and ink drips; antennae and eye spots; jaw with teeth; one lidded eye; crown and spider legs.
+- Outline A, size grows with rarity (as before). Sheet: `art/pets/7 Dark Expanse/zone7_preview.png`. Approved 23 Dec; imported and checked solo in Play.
+- Gotcha: uploaded eggs arrive turned half round; after turning the parts back, reset the egg model WorldPivot.
+
+## Zone 8 looks (locked by Raven, 23 Dec 2026)
+- Gravbot robot on a rolling ball; Fluxhound energy wolf; Riftback rift-shell tortoise; Chronodrake clockwork dragon; Singulon horned black-hole god (redesigned: blade wings, sunburst halo, gauntlets, twice the size).
+- Pale silver, orange glow, dark accents; Singulon adds gold trim. Glowing visor eyes, serious.
+- Motion: ball rolls; gallop; slow four-beat plod with orbiting rocks; flies with front-and-back flap; floats with turning halo, disc and shards.
+- Eggs carry one feature each. Sheet: `art/pets/8 Black Hole Rim/zone8_preview.png`. Imported and checked solo in Play.
+
+## Mythic redesign (approved by Raven, 23 Dec 2026)
+- Selenix nine-tailed moon fox with gold crescent; Ares Wyrm four-winged armoured dragon; Grandpa Meteor volcano titan with staff; Jovi King storm emperor on a cloud; Sovereign Chill on an iceberg throne under an aurora, shades kept; Aurorion six-winged star stag; Umbra Matriarch spider empress with web halo.
+- A normal Mythic stands as big as a Huge (`petScale = 3` in `Config.Rarities`), about 45 to 57 studs. No size cap, rolled size multiplies on top. Eggs, hand, planets and reveal keep their size. Raven will redesign the map around it.
+- Sources: `art/pets/Mythics/`. Old looks are in `ServerStorage.OldMythics` in the place.
+
+## Map redesign (locked by Raven, 23 Dec 2026)
+- Same 6-plot flower, about 2x bigger plots, chunky voxel cartoon. Per plot from the bridge: work area, pet pen with barn (replaces hangar), giant yard.
+- Pets roam the pen, 1 per player visits the plaza; over about 60 studs go to the giant yard, shown at most about 150 tall.
+- 10 pet slots; shop and sell only in the plaza; global leaderboard last.
+- Full decisions and build order: claude.ai Project "Rocket", `claude/map-redesign.md`. Step 1 (plain layout) built and checked solo 23 Dec, `src/server/MapBuild.luau`. Step 2 (roaming, giants, plaza visits, 10 slots) built and checked solo 23 Dec. Step 3 (voxel art, nebula sky, trees, Raven and ZackPedrigal3 avatars as shopkeepers) approved and in the game 23 Dec; art in `ServerStorage.MapModels`, sources in `art/map/`. Next: step 4, phone performance.
+
+## Skill tree and decorations (Grill Me 23 Dec 2026, waiting for "locked")
+- 4 branches: Money (cash/s, sell value), Rocket (damage, pump power), Luck (mutation, size), Hatchery (hatch speed, pet slots). 5 nodes of +10% per boost, cash only, screen button. Replaces rebirth.
+- Decorations: looks only, rotating stock every 4 h, up to 60 per plot. Themes: space base, alien garden, meme statues, cozy farm.
+- No Robux for now. Build after the whole map redesign. Full decisions: claude.ai Project "Rocket", `claude/skill-tree-and-decor.md`.
+
+## Pump mode, pet effects, rocket spot (23 Dec 2026)
+- Pump: one press starts a pumping state with animation; range rises each stroke until you walk, jump or press STOP. Built, solo tested.
+- Every pet has effects: zone theme, more with rarity, extra for Gold and Rainbow. Built, solo tested.
+- The rocket stands beside the pump. Nothing may block the way from the pen to the plaza.
+- Upgrade looks: 10 tiers each for rocket, telescope and pump, new theme and shape, growing, with a sign beside each machine. Sheets await approval. Details: claude.ai Project "Rocket", `claude/upgrade-looks.md`.
+
+## Upgrade looks built (23 Dec 2026)
+- Rocket, telescope and pump have 10 looks each. Upgrades are bought at the sign beside each machine (F), not in the plaza shop. The plaza shop sells pet slots now, decorations later.
+- Prices follow the Steal an Egg ladder, up to $1Qa. Table: claude.ai Project "Rocket", `claude/upgrade-looks.md`.
+- Old saves convert once (save version 2). Publish by restarting all servers; never roll back.
+- Rule: never insert a tier into an existing list without a new save version. Adding at the end is safe.
+
+## Phone performance (locked by Raven, 23 Dec 2026)
+- Phones only, mid-range test phone, done = steady 30 fps. High/Low button on phones.
+- No shadows except islands and big things. Hide moving sky details and small pets on far plots; giants stay.
+- Built, solo tested on PC only. Far meshes use Roblox automatic LOD, no own light copies yet. Real phone test open.
